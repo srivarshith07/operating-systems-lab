@@ -1,0 +1,16 @@
+# Copy process_demo.py and copy_demo.py into ~/os-lab/s3 first.
+cd ~/os-lab/s3
+python3 process_demo.py
+
+printf "Linux\nOperating Systems\n" > source.txt
+python3 copy_demo.py source.txt destination.txt
+cat destination.txt
+cmp source.txt destination.txt && echo "Files match"
+
+# Expected error tests
+python3 copy_demo.py missing.txt another.txt
+echo $?
+python3 copy_demo.py source.txt destination.txt
+echo $?
+python3 copy_demo.py
+echo $?
